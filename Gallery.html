@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gallery - Shree Harsh Music Academy</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet"/>
+
+<style>
+/* ---------------- ROOT COLORS ---------------- */
+:root{
+    --page-bg: linear-gradient(108deg,#eafaff,#f5f5ff);
+    --nav-bg:#ffffff;
+    --nav-link:#000;
+    --pink:#ff4bb2;
+    --pink-dark:#e90074;
+    --max-width:1100px;
+
+    /* Button gradient colors */
+    --grad1:#7a4bef;
+    --grad2:#ff4bc2;
+}
+
+/* ---------------- GLOBAL ---------------- */
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    background:var(--page-bg);
+    font-family:'Poppins', sans-serif;
+    color:#0f172a;
+}
+
+/* ---------------- NAVBAR ---------------- */
+nav{
+    background:var(--nav-bg);
+    box-shadow:0 6px 24px rgba(2,6,23,0.06);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+nav .container{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+/* LOGO with animation */
+.logo{
+    font-weight:800;
+    font-size:20px;
+    background:linear-gradient(90deg,#7a4bef,#ff4bc2,#ff83ad);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    position:relative;
+    overflow:hidden;
+}
+.logo::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-160%;
+    width:260%;
+    height:100%;
+    background:linear-gradient(90deg,rgba(255,255,255,0.01),rgba(255,255,255,0.3),rgba(255,255,255,0.1));
+    animation:shine 3s linear infinite;
+}
+@keyframes shine{
+    0% { left:-160%; }
+    100%{ left:160%; }
+}
+
+/* NAV LINKS */
+.nav-links{
+    display:flex;
+    gap:26px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:var(--nav-link);
+    font-weight:600;
+    font-size:16px;
+    transition:.2s;
+}
+.nav-links a:hover{
+    color:#666;
+}
+
+/* Keep space below navbar */
+.page-body{
+    padding-top:110px;
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding-left:20px;
+    padding-right:20px;
+}
+
+/* ---------------- SUBTITLE (Pink Floating) ---------------- */
+.gallery-sub {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    height: 35px;
+    margin-bottom: 30px;
+}
+
+.gallery-sub .loop-text {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--pink);
+    font-size: 19px;
+    font-weight: 700;
+    animation: marqueeLoop 10s linear infinite;
+}
+
+/* Infinite smooth loop animation */
+@keyframes marqueeLoop {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ---------------- GALLERY GRID (7 photos) ---------------- */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    padding:10px 0 40px;
+}
+.g-card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(0,0,0,0.06);
+    transition:.35s;
+}
+.g-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    display:block;
+}
+.g-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+.g-card:hover img{
+    transform:scale(1.06);
+}
+
+/* ---------------- CTA BUTTON (as it is + animation) ---------------- */
+.cta-wrap{
+    text-align:center;
+    margin:20px 0 60px 0;
+}
+.cta-btn{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    font-weight:700;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(90deg,var(--grad1),var(--grad2),var(--grad1));
+    background-size:300% 300%;
+    animation:movegrad 4s linear infinite;
+    box-shadow:0 10px 22px rgba(0,0,0,0.12);
+    transition:.2s;
+}
+.cta-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px rgba(0,0,0,0.2);
+}
+@keyframes movegrad{
+    0%{ background-position:0% }
+    100%{ background-position:300% }
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:600px){
+    .gallery-grid{ grid-template-columns:1fr; }
+    .gallery-sub{ font-size:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="container">
+        <a href="index.html" class="logo">Shree Harsh Music Academy</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="courses.html">Courses</a>
+            <a href="gallery.html" aria-current="page">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- BODY -->
+<div class="page-body">
+
+    <!-- SUBTITLE -->
+    <p class="gallery-sub">
+    <span class="loop-text">Photos From Our Classes • Music is the heartbeat of the soul • Music Makes Everything Better •</span>
+    </p>
+
+    <!-- 7 PHOTOS GRID -->
+    <section class="gallery-grid">
+
+        <div class="g-card"><img src="images/Class-Photo1.jpeg" alt=""></div>
+        <div class="g-card"><img src="images/Class-Photo.jpeg" alt=""></div>
+        <div class="g-card"><img src="images/Class-Photo3.jpeg" alt=""></div>
+        <div class="g-card"><img src="images/Class-Photo5.jpeg" alt=""></div>
+        <div class="g-card"><img src="images/Class-Photo11.jpeg" alt=""></div>
+        <div class="g-card"><img src="images/Class-Photo15.jpeg" alt=""></div>
+
+    </section>
+
+    <!-- BUTTON -->
+    <div class="cta-wrap">
+        <a href="contact.html" class="cta-btn">Contact / Submit Media</a>
+    </div>
+
+</div>
+
+</body>
+</html>

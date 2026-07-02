@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About - Shree Harsh Music Academy</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+
+    /* Title gradient (used in navbar only) */
+    .animated-gradient {
+      background: linear-gradient(90deg, #ff8ab0, #ffd36b, #9ad0ff, #b18bff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+      font-weight:800;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Pink teacher card glow + float animation */
+    .teacher-card {
+      border-radius: 14px;
+      padding: 22px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      background: linear-gradient(180deg, #fff0f4 0%, #ffeef2 100%);
+      transition: transform .35s ease, box-shadow .35s ease;
+      position: relative;
+      overflow: visible;
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 50px rgba(219, 39, 119, 0.14);
+    }
+
+    /* soft glowing ring */
+    .teacher-card::after{
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      width: 92%;
+      height: 92%;
+      border-radius: 18px;
+      z-index: -1;
+      filter: blur(18px);
+      opacity: 0.6;
+      background: radial-gradient(closest-side, rgba(255,140,180,0.22), rgba(180,90,150,0.05));
+    }
+
+    /* small float animation for subtle life */
+    @keyframes floaty {
+      0% { transform: translateY(0px) }
+      50% { transform: translateY(-6px) }
+      100% { transform: translateY(0px) }
+    }
+    .teacher-card .card-inner {
+      animation: floaty 6s ease-in-out infinite;
+    }
+
+    /* make h2 a bit smaller than before */
+    .meet-heading {
+      /* used Tailwind utility too; this is just fallback */
+    }
+
+    /* responsive tweak for the card on small screens */
+    @media (max-width: 640px) {
+      .teacher-card { max-width: 320px; padding: 18px; }
+    }
+  </style>
+</head>
+<body class="bg-indigo-50 text-gray-800 antialiased">
+
+  <!-- NAVBAR (unchanged) -->
+  <nav class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="animated-gradient text-3xl">
+        Shree Harsh Music Academy
+      </a>
+
+      <div class="hidden md:flex gap-6 font-semibold">
+        <a href="index.html" class="hover:text-indigo-600">Home</a>
+        <a href="about.html" class="text-indigo-600 font-bold">About</a>
+        <a href="courses.html" class="hover:text-indigo-600">Courses</a>
+		<a href="gallery.html" class="hover:text-indigo-600">Gallery</a>
+        <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto px-4" style="padding-top:120px;">
+
+    <!-- NOTE: "About Shree Harsh Music Academy" heading REMOVED as requested -->
+
+    <!-- MEET OUR TEACHERS -->
+    <section class="mt-6">
+      <!-- meet heading made smaller (text-2xl) and purple -->
+      <h2 class="text-2xl font-bold text-center meet-heading text-purple-600">Meet Our Teacher</h2>
+      <p class="text-center text-gray-600 mt-2 max-w-2xl mx-auto">
+        A team of passionate instructors who mentor students with patience and practical guidance.
+      </p>
+
+      <!-- CENTERED Single Pink Teacher Card -->
+      <div class="mt-8 flex justify-center">
+        <div class="teacher-card">
+          <div class="card-inner text-center">
+            <!-- Use your image path: images/shrikant-mgdum.jpeg -->
+            <img src="images/shrikant-mgdum.jpeg" 
+     alt="Mr. Shrikant Magdum"
+     class="w-24 h-24 rounded-full mx-auto object-cover object-top cursor-pointer"
+     onclick="openTeacherModal()">
+            <h4 class="mt-4 text-xl font-semibold">Mr. Shrikant Magdum (Founder)</h4>
+            <p class="text-sm text-gray-600 mt-1">Vocal Teacher & performer — 12+ years experience</p>
+          </div>
+        </div>
+      </div>
+	  
+    </section>
+	<!-- Teacher Bio Modal -->
+<div id="teacherModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm hidden flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl shadow-2xl max-w-md w-full animate-fadeIn relative">
+
+        <!-- Close Button -->
+        <button onclick="closeTeacherModal()" class="absolute top-3 right-3 text-gray-600 text-xl font-bold hover:text-black">
+            ✕
+        </button>
+
+        <!-- Image -->
+        <img src="images/shrikant-mgdum.jpeg" class="w-28 h-28 rounded-full mx-auto mb-4 shadow-md object-cover object-top">
+
+        <!-- Name -->
+        <h3 class="text-2xl font-bold text-center text-indigo-700">Mr. Shrikant Magdum</h3>
+        <p class="text-center text-gray-600 mb-4">Founder • Vocal Teacher • Performer</p>
+
+        <!-- Bio -->
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">
+            Mr. Shrikant Magdum is an experienced classical and light-music vocalist with over 12 years of professional teaching experience.
+            He has completed a <strong>Classical Vocal Diploma</strong> from Shivaji University (Kolhapur) and earned the prestigious 
+            <strong>Sangeet Visharad</strong> from Gandharva Mahavidyalaya, Mumbai.
+            His teaching approach focuses on strong classical foundations, voice culture, and performance training.
+        </p>
+
+       <!-- SOCIAL MEDIA BUTTONS -->
+<div class="flex flex-wrap justify-center gap-3 mt-4">
+
+       <a href="https://wa.me/919421292106" target="_blank"
+       class="px-4 py-2 rounded-lg shadow bg-green-600 text-white font-semibold hover:bg-green-700 transition">
+       WhatsApp
+    </a>
+
+</div>
+
+        <!-- Email -->
+        <p class="text-center mt-4 text-indigo-600 font-semibold">
+            shreeharshmusicacademy@gmail.com
+        </p>
+
+    </div>
+</div>
+
+<!-- Modal Script -->
+<script>
+function openTeacherModal() {
+    document.getElementById("teacherModal").classList.remove("hidden");
+}
+function closeTeacherModal() {
+    document.getElementById("teacherModal").classList.add("hidden");
+}
+</script>
+
+    <!-- TESTIMONIALS -->
+    <section class="mt-12">
+      <h3 class="text-2xl font-semibold text-center text-indigo-700">What Students Say</h3>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <blockquote class="bg-white p-6 rounded-xl shadow">
+          “I gained confidence in singing and improved my sur in just a few months.
+          The teaching style is very motivating.”
+          <br><br><strong>– Pravin Koli</strong>
+        </blockquote>
+
+        <blockquote class="bg-white p-6 rounded-xl shadow">
+          “Flexible timing & very practical teaching.
+          Perfect for working people like me!”
+          <br><br><strong>– Nikhil Shevale</strong>
+        </blockquote>
+
+        <blockquote class="bg-white p-6 rounded-xl shadow">
+          “Best academy for light music & stage performance training.
+          I learned so much in a very short time!”
+          <br><br><strong>– Suraj Patil</strong>
+        </blockquote>
+
+        <blockquote class="bg-white p-6 rounded-xl shadow">
+          “I improved my confidence and voice control in a very short time.
+          The guidance is very supportive and easy to follow.”
+          <br><br><strong>– Pandurang</strong>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ + CONTACT BOX (unchanged) -->
+    <section class="mt-12 grid gap-10 lg:grid-cols-2">
+      <div>
+        <h3 class="text-2xl font-semibold text-indigo-700">Frequently Asked Questions</h3>
+        <div class="mt-4 space-y-4 text-gray-700">
+          <div>
+            <strong>Do you offer trial classes?</strong>
+            <p class="mt-1">Yes — one free trial is available.</p>
+          </div>
+          <div>
+            <strong>Batch timings?</strong>
+            <p class="mt-1">Morning, evening & weekend batches available.</p>
+          </div>
+          <div>
+            <strong>Age groups?</strong>
+            <p class="mt-1">Kids (4+), Teens & Adults — all levels covered.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-8 rounded-2xl shadow-xl">
+        <h3 class="text-3xl font-bold text-center mb-2 drop-shadow-lg">Ready to Begin?</h3>
+        <p class="text-center text-indigo-100 mb-6">Book your free trial or request more information.</p>
+
+        <div class="flex flex-col gap-3 items-center">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScfrxcnIKrs-jfJjCom2tGHz7lvS0PiJFhJBQTbCWUqlaJVMg/viewform?usp=dialog"
+             target="_blank"
+             class="bg-white text-indigo-700 font-bold text-lg px-8 py-3 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition">
+             Request Trial
+          </a>
+
+          <a href="https://wa.me/919421292106"
+             class="bg-green-500 text-white font-bold px-8 py-3 rounded-xl shadow hover:scale-105 transition">
+             WhatsApp
+          </a>
+
+          <a href="tel:+919421292106"
+             class="bg-red-500 text-white font-bold px-8 py-3 rounded-xl shadow hover:scale-105 transition">
+             Call Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-16 text-center text-sm text-gray-600 py-6">
+      © Shree Harsh Music Academy — All rights reserved.
+    </footer>
+
+  </main>
+
+</body>
+</html>

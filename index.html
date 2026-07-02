@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHREE HARSH MUSIC ACADEMY</title>
+    
+    <!-- Stylish Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS (AFTER Tailwind) -->
+    <link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CUSTOM CHANGES YOU ASKED -->
+    <style>
+
+        /* VIDEO BG (unchanged) */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.35;
+        }
+
+        body { position: relative; }
+
+        /* ⭐ Floating title purple */
+        .floating {
+            background: linear-gradient(90deg, #7b2cbf, #b5179e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* ⭐ NAVBAR SKY BLUE */
+        .navbar {
+            background: #87CEEB !important;
+        }
+
+        /* ⭐ Pink background for navbar menu buttons */
+        .nav-links a {
+            background: #ff69b4;     /* Pink */
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white !important;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        /* Hover effect */
+        .nav-links a:hover {
+            background: #ff1493; /* Dark Pink */
+            transform: translateY(-2px);
+        }
+		
+/* FORCE ORANGE COLOR FOR FLOATING HEADING */
+.floating {
+    background: none !important;
+    -webkit-text-fill-color: #ff7a00 !important; /* Orange */
+    color: #ff7a00 !important;
+    text-shadow: 0px 0px 8px rgba(0,0,0,0.4);
+}
+/* WELCOME TEXT DARK PURPLE */
+.welcome-text {
+    color: #4b0082 !important;  /* Dark Purple */
+    font-weight: 700;
+    text-shadow: 0px 0px 6px rgba(0,0,0,0.4);
+}
+
+    </style>
+</head>
+
+<body class="bg-blue-50">
+
+<!-- BACKGROUND VIDEO -->
+<video id="bg-video" autoplay muted loop playsinline>
+    <source src="videos/bg.mp4" type="video/mp4">
+</video>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo animated-gradient">Shree Harsh Music Academy</div>
+
+  <button class="nav-toggle" aria-expanded="false">☰</button>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="About.html">About</a></li>
+    <li><a href="Courses.html">Courses</a></li>
+	<li><a href="Gallery.html">Gallery</a></li>
+    <li><a href="Contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+    <h1 class="floating">SHREE HARSH MUSIC ACADEMY</h1>
+</header>
+
+<p class="welcome-text">Welcome to Our Music Class</p>
+
+<a href="#contact">Contact Us</a>
+
+<div id="contact">
+    <h2 class="font-bold text-2xl mb-4">Contact</h2>
+
+    <div style="display:flex; gap:25px; align-items:center; flex-wrap:wrap;">
+
+        <!-- PHONE -->
+        <p class="flex items-center gap-2">
+            <span style="font-size:20px;">📞</span>
+            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-md font-semibold shadow">
+                +91 9421292106
+            </span>
+        </p>
+
+        <!-- EMAIL -->
+       <p class="flex items-center gap-2">
+    <span style="font-size:20px;background:#ff0033; padding:6px10px; border-radius:6px;">✉️</span>
+    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-md font-semibold shadow">
+        shrimagdum@gmail.com
+    </span>
+</p>
+
+        <!-- WHATSAPP -->
+       <p class="flex items-center gap-2">
+    <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:24px;"></i>
+    <a href="https://wa.me/919421292106"
+       target="_blank"
+       class="bg-red-100 text-red-800 px-3 py-1 rounded-md font-semibold shadow hover:bg-red-200 transition">
+        WhatsApp Now
+    </a>
+</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Courses - Shree Harsh Music Academy</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-blue-50: #eff6ff;
+      --muted: #6b7280;
+      --maxwidth: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins', sans-serif;
+      background:var(--bg-blue-50);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAV */
+    .nav{
+      background:#fff;
+      box-shadow:0 6px 24px rgba(2,6,23,0.06);
+      position:sticky; top:0; z-index:60;
+    }
+    .nav .container{
+      max-width:var(--maxwidth);
+      margin:0 auto; padding:14px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo{
+      font-weight:800; font-size:18px;
+      background: linear-gradient(90deg,#8b5cf6,#ec4899);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .nav-links a{ margin-left:18px; text-decoration:none; color:#111827; font-weight:600; }
+
+    /* MAIN */
+    .main{ max-width:var(--maxwidth); margin:28px auto; padding:0 18px 80px; }
+    h1.title{ text-align:center; font-size:22px; margin:8px 0 6px; color:#0f172a; font-weight:700; }
+    p.lead{ text-align:center; color:var(--muted); margin:0 0 22px; }
+
+    /* GRID */
+    .grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:22px; align-items:start; }
+    @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+
+    /* CARD base */
+    .course-card{
+      position:relative; padding:22px; border-radius:16px; color:#05264c;
+      overflow:visible; min-height:240px;
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+      display:flex; flex-direction:column; justify-content:space-between; z-index:0;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .course-card:hover{ transform: translateY(-16px) scale(1.01); box-shadow:0 30px 80px rgba(16,24,40,0.15); z-index:10; }
+
+    /* neon gradients (bright + lifted) */
+    .g1{
+      background: linear-gradient(135deg,#7C3AED 0%,#EC4899 45%,#FF6A88 100%);
+      box-shadow: 0 12px 40px rgba(124,58,237,0.18), inset 0 -6px 20px rgba(0,0,0,0.06);
+      color:#fff;
+    }
+    .g2{
+      background: linear-gradient(135deg,#06B6D4 0%,#3B82F6 50%,#8B5CF6 100%);
+      box-shadow: 0 12px 40px rgba(59,130,246,0.16), inset 0 -6px 20px rgba(0,0,0,0.05);
+      color:#fff;
+    }
+    .g3{
+      background: linear-gradient(135deg,#F97316 0%,#F43F5E 60%,#FB7185 100%);
+      box-shadow: 0 12px 40px rgba(244,63,94,0.16), inset 0 -6px 20px rgba(0,0,0,0.06);
+      color:#fff;
+    }
+    .g4{
+      background: linear-gradient(135deg,#10B981 0%,#3B82F6 50%,#7C3AED 100%);
+      box-shadow: 0 12px 40px rgba(16,185,129,0.14), inset 0 -6px 20px rgba(0,0,0,0.05);
+      color:#fff;
+    }
+
+    /* elevated title strip */
+    .course-top{
+      position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px;
+      z-index:5; margin-top:-16px; margin-left:-16px; margin-right:-16px;
+      padding:12px 18px; border-radius:12px; background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(4px); box-shadow: 0 8px 26px rgba(0,0,0,0.08);
+    }
+    .course-top h3{ margin:0; font-size:16px; color:#fff; font-weight:800; text-shadow:0 2px 6px rgba(0,0,0,0.15); }
+    .fee-pill{
+      background: rgba(255,255,255,0.12); padding:6px 12px; border-radius:999px; color:#fff; font-weight:700; font-size:13px;
+      border: 1px solid rgba(255,255,255,0.12); text-shadow:0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .fees{ margin:18px 0 0; padding:0; list-style:none; color:rgba(255,255,255,0.95); font-size:14px; z-index:1; }
+    .fees li{ display:flex; justify-content:space-between; padding:6px 0; color:rgba(255,255,255,0.95); }
+
+    .available-list{ margin-top:10px; color:rgba(255,255,255,0.95); font-size:14px; z-index:1; }
+    .available-list span{ font-weight:700; color:#fff; }
+
+    /* BUTTON animated gradient loop */
+    .btn {
+      padding:10px 14px; border-radius:12px; font-weight:800; cursor:pointer; border:none; text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px; justify-content:center;
+      transition: transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+    }
+
+    /* animated gradient background (loop) - white text on animated gradient */
+    .btn-animated{
+      color: white;
+      background: linear-gradient(90deg,#ff6a88,#7c3aed,#3b82f6,#06b6d4);
+      background-size: 300% 300%;
+      animation: btnShift 6s linear infinite;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      border: none;
+    }
+    @keyframes btnShift{
+      0%{ background-position:0% 50% }
+      50%{ background-position:100% 50% }
+      100%{ background-position:0% 50% }
+    }
+    .btn-animated:hover{ transform: translateY(-6px) scale(1.03); box-shadow: 0 20px 60px rgba(0,0,0,0.22); }
+
+    /* subtle glass email button */
+    .btn-mail{
+      background: rgba(255,255,255,0.18);
+      color: #fff; padding:9px 12px; border-radius:10px; font-weight:700;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .btn-mail:hover{ transform: translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.12); }
+
+    /* pay button (white pill) */
+    .btn-pay{
+      background: rgba(255,255,255,0.95);
+      color:#05264c; padding:9px 12px; border-radius:10px; font-weight:800; cursor:pointer;
+      box-shadow: 0 10px 30px rgba(5,38,76,0.12);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .btn-pay:hover{ transform: translateY(-4px) scale(1.02); box-shadow:0 24px 60px rgba(5,38,76,0.14); }
+
+    /* center kids card on row */
+    .card-kids{ align-self:center; }
+
+    /* modal */
+    .modal-backdrop{ position:fixed; inset:0; display:none; background: rgba(2,6,23,0.55); align-items:center; justify-content:center; z-index:120; padding:18px; }
+    .modal{ background:white; border-radius:12px; padding:18px; width:360px; max-width:96%; text-align:center; box-shadow:0 30px 80px rgba(2,6,23,0.25); }
+    .modal h3{ margin:0 0 12px; font-size:18px; color:#05264c; font-weight:700; }
+    .qr-img{ width:100px; height:100px; object-fit:contain; display:block; margin:10px auto; border-radius:8px; }
+    .upi-text{ margin-top:8px; padding:8px 10px; background:#f3f4f6; border-radius:8px; display:inline-block; font-weight:700; color:#05264c; }
+    .modal .small-btn{ margin-left:8px; border-radius:8px; padding:8px 10px; }
+
+    @media (max-width:900px){
+      h1.title{ font-size:18px; }
+      .grid{ grid-template-columns:1fr; }
+      .modal{ width:94%; }
+      .qr-img{ width:90px; height:90px; }
+      .course-top{ margin-left:0; margin-right:0; padding:10px; border-radius:10px; transform:none; position:relative; }
+    }
+
+    /* FOOTER */
+    footer.site-footer{
+      background: #0f172a; color: #e6eef8; padding:28px 0; margin-top:28px;
+    }
+    .footer-inner{ max-width:var(--maxwidth); margin:0 auto; padding:0 18px; display:flex; gap:24px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; }
+    .footer-col{ min-width:200px; }
+    .footer-col h4{ margin:0 0 10px; font-size:16px; color:#fff; }
+    .footer-col p, .footer-col a{ color: #cfe6ff; text-decoration:none; margin:4px 0; display:block; font-size:14px; }
+    .footer-bottom{ border-top: 1px solid rgba(255,255,255,0.06); margin-top:18px; padding-top:14px; text-align:center; color:#9fbce8; font-size:13px; }
+    @media (max-width:640px){ .footer-inner{ flex-direction:column; align-items:center; text-align:center; } .footer-col{ width:100%; max-width:420px; } }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="logo">Shree Harsh Music Academy</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+		<a href="Gallery.html">Gallery</a>
+        <a href="Contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <h1 class="title">Our Courses</h1>
+    <p class="lead">Choose the course and enroll by WhatsApp or Pay Now</p>
+
+    <section class="grid">
+
+      <!-- 1 Classical Vocal -->
+      <article class="course-card g1">
+        <div class="course-top">
+          <h3>Classical Vocal <span style="font-size:12px;color:rgba(255,255,255,0.9);font-weight:600;">(Light Music incl.)</span></h3>
+          <span class="fee-pill">₹1500 / mo</span>
+        </div>
+
+        <ul class="fees">
+          <li><span>1 Month</span><strong>₹1500</strong></li>
+          <li><span>3 Months</span><strong>₹4000</strong></li>
+          <li><span>1 Year</span><strong>₹13000</strong></li>
+        </ul>
+
+        <div class="card-actions">
+          <button class="btn btn-animated" onclick="openWhatsApp('Classical Vocal')">Enroll (WhatsApp)</button>
+          <button class="btn btn-pay" onclick="openPayModal('Classical Vocal')">Pay Now</button>
+        </div>
+      </article>
+
+      <!-- 2 Harmonium -->
+      <article class="course-card g2">
+        <div class="course-top">
+          <h3>Harmonium</h3>
+          <span class="fee-pill">₹1500 / mo</span>
+        </div>
+
+        <ul class="fees">
+          <li><span>1 Month</span><strong>₹1500</strong></li>
+          <li><span>3 Months</span><strong>₹4000</strong></li>
+          <li><span>1 Year</span><strong>₹13000</strong></li>
+        </ul>
+
+        <div class="card-actions">
+          <button class="btn btn-animated" onclick="openWhatsApp('Harmonium')">Enroll (WhatsApp)</button>
+          <button class="btn btn-pay" onclick="openPayModal('Harmonium')">Pay Now</button>
+        </div>
+      </article>
+
+      <!-- 3 Adult Weekend -->
+      <article class="course-card g3">
+        <div class="course-top">
+          <h3>Adult Weekend Classes</h3>
+          <span class="fee-pill">₹1200</span>
+        </div>
+
+        <div class="available-list">Available: <span>Classical Vocal</span>, <span>Harmonium</span></div>
+
+        <ul class="fees">
+          <li><span>Schedule</span><strong>Saturday or Sunday</strong></li>
+          <li><span>Fees</span><strong>₹1200 / month</strong></li>
+        </ul>
+
+        <div class="card-actions">
+          <button class="btn btn-animated" onclick="openWhatsApp('Adult Weekend - Classical/Harmonium')">Enroll (WhatsApp)</button>
+          <button class="btn btn-pay" onclick="openPayModal('Adult Weekend Class')">Pay Now</button>
+        </div>
+      </article>
+
+      <!-- 4 Kids -->
+      <article class="course-card g4 card-kids">
+        <div class="course-top">
+          <h3>Kids (4–6 Years)</h3>
+          <span class="fee-pill">₹1000</span>
+        </div>
+
+        <div class="available-list">Available: <span>Classical Vocal</span>, <span>Harmonium</span> — age-appropriate</div>
+
+        <ul class="fees">
+          <li><span>Schedule</span><strong>Weekly — 1 day</strong></li>
+          <li><span>Fees</span><strong>₹1000 / month</strong></li>
+        </ul>
+
+        <div class="card-actions">
+          <button class="btn btn-animated" onclick="openWhatsApp('Kids (4-6) - Classical/Harmonium')">Enroll (WhatsApp)</button>
+          <button class="btn btn-pay" onclick="openPayModal('Kids (4-6)')">Pay Now</button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- PAYMENT MODAL -->
+  <div id="payBackdrop" class="modal-backdrop" onclick="closePayModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3 id="modalCourse">Pay Now</h3>
+
+      <img id="qrImg" class="qr-img" src="images/phonepe-qr.jpeg" alt="UPI QR">
+
+      <p style="color:var(--muted); margin:6px 0 8px;">Scan QR with PhonePe / Google Pay / Paytm</p>
+
+      <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:6px;">
+        <div id="upiText" class="upi-text">shrikantmagdum@okhdfcbank</div>
+        <button class="btn btn-pay" onclick="copyUPI()" style="padding:8px 10px;">Copy</button>
+      </div>
+
+      <div style="margin-top:10px;color:var(--muted)">Phone: <strong id="upiPhone">+919421292106</strong></div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;">
+        <a id="openUpiLink" class="btn btn-primary" href="#" target="_blank" onclick="openUPIApp()">Open UPI App</a>
+        <button class="btn-mail" onclick="closePayModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Shree Harsh Music Academy</h4>
+        <p>Vocal, Harmonium & Light Music coaching — trial classes available.</p>
+        <p style="margin-top:8px;">Call / WhatsApp: <strong style="color:#fff">+91 9421292106</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:shreeharshmusicacademy@gmail.com">shreeharshmusicacademy@gmail.com</a>
+        <p style="margin-top:6px;">UPI: <strong style="color:#fff">shrikantmagdum@okhdfcbank</strong></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">© <span id="yearNow"></span> Shree Harsh Music Academy — All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Config
+    const whatsappPhone = '919421292106';
+    const upiID = 'shrikantmagdum@okhdfcbank';
+    const upiPhone = '+919421292106';
+    const qrPath = 'images/phonepe-qr.jpeg';
+
+    // set year
+    document.getElementById('yearNow').innerText = new Date().getFullYear();
+
+    // WhatsApp
+    function openWhatsApp(courseName){
+      const msg = encodeURIComponent('Hi — I want to enroll in "' + courseName + '". Please share details.');
+      const url = 'https://wa.me/' + whatsappPhone + '?text=' + msg;
+      window.open(url, '_blank');
+    }
+
+    // Pay modal
+    function openPayModal(courseName){
+      document.getElementById('modalCourse').innerText = 'Pay for: ' + courseName;
+      document.getElementById('qrImg').src = qrPath;
+      document.getElementById('upiText').innerText = upiID;
+      document.getElementById('upiPhone').innerText = upiPhone;
+
+      const upiLink = 'upi://pay?pa=' + encodeURIComponent(upiID)
+                    + '&pn=' + encodeURIComponent('Shree Harsh Music Academy')
+                    + '&tn=' + encodeURIComponent(courseName)
+                    + '&cu=INR';
+
+      const openUpi = document.getElementById('openUpiLink');
+      openUpi.setAttribute('data-upi', upiLink);
+      openUpi.href = upiLink;
+
+      document.getElementById('payBackdrop').style.display = 'flex';
+    }
+
+    function closePayModal(){ document.getElementById('payBackdrop').style.display = 'none'; }
+
+    function copyUPI(){
+      const text = document.getElementById('upiText').innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(()=> alert('UPI ID copied: ' + text));
+      } else {
+        prompt('Copy UPI ID:', text);
+      }
+    }
+
+    function openUPIApp(){
+      const upi = document.getElementById('openUpiLink').getAttribute('data-upi');
+      try{
+        window.location = upi;
+        setTimeout(()=> window.open(upi,'_blank'),700);
+      }catch(e){
+        window.open(upi,'_blank');
+      }
+    }
+
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closePayModal(); });
+
+    // debug QR missing
+    window.addEventListener('load', ()=>{
+      const img = document.getElementById('qrImg');
+      img.onerror = ()=>{ console.error('QR image failed to load:', img.src); alert('QR image not found at ' + img.src); };
+    });
+  </script>
+
+</body>
+</html>
